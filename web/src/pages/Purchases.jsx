@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Poster from '../components/Poster.jsx'
-import { formatDateTime, formatMoney } from '../format.js'
+import { capitalize, formatDateTime, formatMoney } from '../format.js'
 
 export default function Purchases() {
   const [purchases, setPurchases] = useState(null)
@@ -50,7 +50,7 @@ export default function Purchases() {
                     {purchase.num_tickets} ticket{purchase.num_tickets === 1 ? '' : 's'}
                   </span>
                   <span className="muted">
-                    {purchase.card_type} **** {purchase.card_last_digits}
+                    {capitalize(purchase.card_type)} **** {purchase.card_last_digits}
                   </span>
                   <span className="muted">
                     Bought {formatDateTime(purchase.purchased_at)} · #{purchase.id}
