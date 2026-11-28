@@ -49,7 +49,7 @@ After approval, this plan is copied to `web/PLAN.md` (first commit).
 | Buy tickets | GET /payment-methods, POST /purchases | id; response total_amount. The preview total is ticket_price × n, using the price the API returned |
 | Previous purchases | GET /purchases | all returned fields |
 | Manage payment methods | GET/POST/DELETE /payment-methods | type, card_number (masked), billing_address |
-| Recommendations | POST /recommendations | id, title, similarity (shown as "match %"). Each result links to `/screenings?title=…` |
+| Recommendations | POST /recommendations | id, title, similarity (shown as the raw cosine similarity, e.g. "Similarity 0.62"). Each result links to `/screenings?title=…` |
 | KPI: Total revenue | GET /admin/analytics | Σ revenue |
 | KPI: Tickets sold | GET /admin/analytics | Σ tickets_sold |
 | KPI: Upcoming screenings today | GET /admin/screenings | count where starts_at is today (the backend lists only upcoming ones, so the label says "still to start today") |
