@@ -4,7 +4,7 @@ import { api } from '../api.js'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Modal from '../components/Modal.jsx'
 import Poster from '../components/Poster.jsx'
-import { formatDateTime, formatMoney } from '../format.js'
+import { capitalize, formatDateTime, formatMoney } from '../format.js'
 
 export default function BuyTicketsModal({ screening, onClose, onPurchased }) {
   const [paymentMethods, setPaymentMethods] = useState(null)
@@ -93,7 +93,7 @@ export default function BuyTicketsModal({ screening, onClose, onPurchased }) {
             >
               {paymentMethods.map((method) => (
                 <option key={method.id} value={method.id}>
-                  {method.type} {method.card_number}
+                  {capitalize(method.type)} {method.card_number}
                 </option>
               ))}
             </select>
