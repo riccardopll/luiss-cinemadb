@@ -1,14 +1,36 @@
-import Footer from './components/Footer.jsx'
-import Header from './components/Header.jsx'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { AuthProvider, HomeRedirect, RequireUser } from './auth.jsx'
+import ClientLayout from './components/ClientLayout.jsx'
+import Dashboard from './pages/admin/Dashboard.jsx'
+import Login from './pages/Login.jsx'
+import Screenings from './pages/Screenings.jsx'
 
 export default function App() {
   return (
-    <div className="page">
-      <Header />
-      <main className="content">
-        <h1 className="page-title">Welcome</h1>
-      </main>
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route
+            element={
+              <RequireUser>
+                <ClientLayout />
+              </RequireUser>
+            }
+          >
+            <Route path="/screenings" element={<Screenings />} />
+          </Route>
+          <Route
+            path="/admin"
+            element={
+              <RequireUser>
+                <Dashboard />
+              </RequireUser>
+            }
+          />
+          <Route path="*" element={<HomeRedirect />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   )
 }

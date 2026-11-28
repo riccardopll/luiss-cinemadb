@@ -263,3 +263,69 @@ textarea:focus {
   border-radius: var(--radius);
   background: rgba(143, 174, 139, 0.12);
 }
+
+.loading {
+  padding: 40px;
+  color: var(--muted);
+}
+
+.logo-link {
+  text-decoration: none;
+}
+
+.login-page {
+  background: radial-gradient(ellipse at 50% -10%, rgba(194, 65, 45, 0.28), transparent 60%),
+    var(--bg);
+}
+
+.login-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px 16px;
+}
+
+.login-card {
+  width: 380px;
+}
+
+.admin {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 230px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 20px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.sidebar-role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.admin-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 32px 40px 64px;
+}
