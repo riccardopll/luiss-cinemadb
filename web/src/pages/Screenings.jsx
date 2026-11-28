@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import { api } from '../api.js'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Poster from '../components/Poster.jsx'
+import BuyTicketsModal from './BuyTicketsModal.jsx'
 import { formatDate, formatMoney, formatTime } from '../format.js'
 
 const emptyFilters = { title: '', genre: '', language: '', day: '', start_time: '' }
@@ -23,6 +24,7 @@ export default function Screenings() {
   const [languages, setLanguages] = useState([])
   const [screenings, setScreenings] = useState(null)
   const [error, setError] = useState(null)
+  const [selected, setSelected] = useState(null)
 
   async function search(criteria) {
     setError(null)
@@ -115,21 +117,38 @@ export default function Screenings() {
                 <Poster title={title} />
                 <h2 className="movie-title">{title}</h2>
                 {showtimes.map((screening) => (
-                  <Showtime key={screening.id} screening={screening} />
+                  <Showtime
+                    key={screening.id}
+                    screening={screening}
+                    onSelect={() => setSelected(screening)}
+                  />
                 ))}
               </article>
             ))}
           </div>
         </>
       )}
+
+      {selected && (
+        <BuyTicketsModal
+          screening={selected}
+          onClose={() => setSelected(null)}
+          onPurchased={() => search(filters)}
+        />
+      )}
     </>
   )
 }
 
-function Showtime({ screening }) {
+function Showtime({ screening, onSelect }) {
   const soldOut = screening.available_seats === 0
   return (
-    <div className={soldOut ? 'stub sold-out' : 'stub'}>
+    <button
+      type="button"
+      className={soldOut ? 'stub sold-out' : 'stub'}
+      onClick={onSelect}
+      disabled={soldOut}
+    >
       <div className="stub-when">
         <span className="stub-time">{formatTime(screening.starts_at)}</span>
         <span className="stub-date">{formatDate(screening.starts_at)}</span>
@@ -149,6 +168,6 @@ function Showtime({ screening }) {
           </span>
         </span>
       </div>
-    </div>
+    </button>
   )
 }
