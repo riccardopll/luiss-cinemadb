@@ -11,6 +11,7 @@ export default function Header() {
       </Link>
       <nav className="nav">
         <NavLink to="/screenings">Screenings</NavLink>
+        <NavLink to="/recommendations">Recommendations</NavLink>
         <NavLink to="/purchases">My tickets</NavLink>
         <NavLink to="/payment-methods">Payment methods</NavLink>
         <span className="nav-user">{user.name}</span>

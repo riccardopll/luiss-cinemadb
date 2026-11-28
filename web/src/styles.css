@@ -655,3 +655,55 @@ button.stub:hover:not(:disabled) {
   border-color: var(--line);
   color: var(--muted);
 }
+
+textarea {
+  resize: vertical;
+}
+
+.recommend-form {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.recommend-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 240px);
+  gap: 36px;
+}
+
+.recommend-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.recommend-card .poster {
+  margin-bottom: 4px;
+}
+
+.recommend-rank {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--gold);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+}
