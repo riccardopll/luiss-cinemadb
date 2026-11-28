@@ -5,6 +5,7 @@ import { useAuth } from '../../auth.jsx'
 import ErrorMessage from '../../components/ErrorMessage.jsx'
 import Footer from '../../components/Footer.jsx'
 import Logo from '../../components/Logo.jsx'
+import Charts from './Charts.jsx'
 import KpiCards from './KpiCards.jsx'
 import ScheduleTable from './ScheduleTable.jsx'
 
@@ -55,6 +56,7 @@ export default function Dashboard() {
         <p className="sidebar-role">Administrator</p>
         <nav className="sidebar-nav">
           <a href="#overview">Overview</a>
+          <a href="#analytics">Analytics</a>
           <a href="#schedule">Schedule</a>
         </nav>
         <button className="ghost" onClick={logout}>
@@ -82,6 +84,10 @@ export default function Dashboard() {
           ) : (
             <>
               <KpiCards {...data} />
+              <section id="analytics" className="admin-section">
+                <h2 className="section-title">Analytics</h2>
+                <Charts analytics={data.analytics} />
+              </section>
               <section id="schedule" className="admin-section">
                 <h2 className="section-title">Upcoming schedule</h2>
                 <ScheduleTable schedule={data.schedule} capacity={data.capacity} />
