@@ -34,6 +34,12 @@ export default function Recommendations() {
             rows="3"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault()
+                event.currentTarget.form.requestSubmit()
+              }
+            }}
             placeholder="I like science-fiction movies about space and technology."
           />
         </label>
