@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "title": "Project Hail Mary",
+    "year": 2026,
+    "tmdb_id": 687163,
+    "poster_path": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+  },
+  {
+    "id": 2,
+    "title": "One Battle After Another",
+    "year": 2025,
+    "tmdb_id": 1054867,
+    "poster_path": "/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Frankenstein",
+    "year": 2025,
+    "tmdb_id": 1062722,
+    "poster_path": "/g4JtvGlQO7DByTI6frUobqvSL3R.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Zootopia 2",
+    "year": 2025,
+    "tmdb_id": 1084242,
+    "poster_path": "/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg"
+  },
+  {
+    "id": 5,
+    "title": "F1",
+    "year": 2025,
+    "tmdb_id": 911430,
+    "poster_path": "/9PXZIUsSDh4alB80jheWX4fhZmy.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Sinners",
+    "year": 2025,
+    "tmdb_id": 1233413,
+    "poster_path": "/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg"
+  },
+  {
+    "id": 7,
+    "title": "No Other Choice",
+    "year": 2025,
+    "tmdb_id": 639988,
+    "poster_path": "/sBpxTGLzKnvPSVtL5yQYpSxvKEb.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Interstellar",
+    "year": 2014,
+    "tmdb_id": 157336,
+    "poster_path": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg"
+  },
+  {
+    "id": 9,
+    "title": "The Martian",
+    "year": 2015,
+    "tmdb_id": 286217,
+    "poster_path": "/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Arrival",
+    "year": 2016,
+    "tmdb_id": 329865,
+    "poster_path": "/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Inception",
+    "year": 2010,
+    "tmdb_id": 27205,
+    "poster_path": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Gravity",
+    "year": 2013,
+    "tmdb_id": 49047,
+    "poster_path": "/kZ2nZw8D681aphje8NJi8EfbL1U.jpg"
+  },
+  {
+    "id": 13,
+    "title": "The Godfather",
+    "year": 1972,
+    "tmdb_id": 238,
+    "poster_path": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg"
+  },
+  {
+    "id": 14,
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "tmdb_id": 680,
+    "poster_path": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg"
+  },
+  {
+    "id": 15,
+    "title": "La La Land",
+    "year": 2016,
+    "tmdb_id": 313369,
+    "poster_path": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg"
+  },
+  {
+    "id": 16,
+    "title": "Get Out",
+    "year": 2017,
+    "tmdb_id": 419430,
+    "poster_path": "/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg"
+  },
+  {
+    "id": 17,
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "tmdb_id": 76341,
+    "poster_path": "/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg"
+  },
+  {
+    "id": 18,
+    "title": "Life Is Beautiful",
+    "year": 1997,
+    "tmdb_id": 637,
+    "poster_path": "/74hLDKjD5aGYOotO6esUVaeISa2.jpg"
+  },
+  {
+    "id": 19,
+    "title": "Cinema Paradiso",
+    "year": 1988,
+    "tmdb_id": 11216,
+    "poster_path": "/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg"
+  },
+  {
+    "id": 20,
+    "title": "Perfect Strangers",
+    "year": 2016,
+    "tmdb_id": 381341,
+    "poster_path": "/3wknM629Vryofb1HNo2YnLQnQyn.jpg"
+  },
+  {
+    "id": 21,
+    "title": "Amélie",
+    "year": 2001,
+    "tmdb_id": 194,
+    "poster_path": "/nSxDa3M9aMvGVLoItzWTepQ5h5d.jpg"
+  },
+  {
+    "id": 22,
+    "title": "The Intouchables",
+    "year": 2011,
+    "tmdb_id": 77338,
+    "poster_path": "/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg"
+  },
+  {
+    "id": 23,
+    "title": "Spirited Away",
+    "year": 2001,
+    "tmdb_id": 129,
+    "poster_path": "/jUo8cNmU400WtZiJss45HNXlQ2e.jpg"
+  },
+  {
+    "id": 24,
+    "title": "Your Name.",
+    "year": 2016,
+    "tmdb_id": 372058,
+    "poster_path": "/vfJFJPepRKapMd5G2ro7klIRysq.jpg"
+  },
+  {
+    "id": 25,
+    "title": "Parasite",
+    "year": 2019,
+    "tmdb_id": 496243,
+    "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+  },
+  {
+    "id": 26,
+    "title": "Pan's Labyrinth",
+    "year": 2006,
+    "tmdb_id": 1417,
+    "poster_path": "/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg"
+  },
+  {
+    "id": 27,
+    "title": "Dune",
+    "year": 2021,
+    "tmdb_id": 438631,
+    "poster_path": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg"
+  },
+  {
+    "id": 28,
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "tmdb_id": 335984,
+    "poster_path": "/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg"
+  },
+  {
+    "id": 29,
+    "title": "Toy Story",
+    "year": 1995,
+    "tmdb_id": 862,
+    "poster_path": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"
+  },
+  {
+    "id": 30,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "tmdb_id": 155,
+    "poster_path": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+  }
+]
