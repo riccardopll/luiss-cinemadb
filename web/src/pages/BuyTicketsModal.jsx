@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { api } from '../api.js'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Modal from '../components/Modal.jsx'
@@ -79,7 +80,9 @@ export default function BuyTicketsModal({ screening, onClose, onPurchased }) {
           {!error && <p className="muted">Loading your payment methods…</p>}
         </>
       ) : paymentMethods.length === 0 ? (
-        <p className="error">You have no payment methods yet. Add a card first.</p>
+        <p className="error">
+          You have no payment methods yet. <Link to="/payment-methods">Add a card</Link> first.
+        </p>
       ) : (
         <form className="form" onSubmit={handleSubmit}>
           <label>

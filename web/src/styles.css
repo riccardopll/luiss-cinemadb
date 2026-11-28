@@ -534,3 +534,63 @@ button.stub:hover:not(:disabled) {
 .buy-total strong {
   color: var(--gold);
 }
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: start;
+}
+
+.payment-layout section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.payment-layout .section-title {
+  margin-bottom: 0;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.pay-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #3a1f19, var(--surface) 60%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.pay-card-type {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.pay-card-number {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.pay-card-address {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 20px;
+}
+
+.pay-card button {
+  align-self: flex-start;
+  margin-top: 4px;
+}

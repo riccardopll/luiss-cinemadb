@@ -11,6 +11,7 @@ export default function Header() {
       </Link>
       <nav className="nav">
         <NavLink to="/screenings">Screenings</NavLink>
+        <NavLink to="/payment-methods">Payment methods</NavLink>
         <span className="nav-user">{user.name}</span>
         <button className="ghost" onClick={logout}>
           Log out

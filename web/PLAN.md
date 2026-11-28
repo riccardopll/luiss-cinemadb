@@ -66,6 +66,7 @@ After approval, this plan is copied to `web/PLAN.md` (first commit).
 - An overall average-occupancy KPI for past screenings. The API only has per-movie averages, and a correct overall figure would need per-screening past data. It's shown per movie in a chart instead.
 - Revenue by theater, by day, or over time. No endpoint exists.
 - Admin views of clients or of all purchases; editing or deleting screenings; sign-up. None of these exist.
+- Seat selection. The DB has no assigned seats (by design, per the README), and the client API doesn't return theater size, so a seat map would be invented data.
 - The "wrong language" error can still be shown: the language field in the add-screening modal is a text input with suggestions, not a locked select.
 
 ## Folder structure (`web/`)
