@@ -898,3 +898,8 @@ textarea {
   font-size: 13px;
   color: var(--text);
 }
+
+.form-hint {
+  margin: 0;
+  font-size: 13px;
+}

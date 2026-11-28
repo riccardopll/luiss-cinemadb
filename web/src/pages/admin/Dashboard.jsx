@@ -5,6 +5,7 @@ import { useAuth } from '../../auth.jsx'
 import ErrorMessage from '../../components/ErrorMessage.jsx'
 import Footer from '../../components/Footer.jsx'
 import Logo from '../../components/Logo.jsx'
+import AddScreeningModal from './AddScreeningModal.jsx'
 import Charts from './Charts.jsx'
 import KpiCards from './KpiCards.jsx'
 import ScheduleTable from './ScheduleTable.jsx'
@@ -13,6 +14,7 @@ export default function Dashboard() {
   const { logout } = useAuth()
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
+  const [adding, setAdding] = useState(false)
 
   async function load() {
     try {
@@ -77,6 +79,7 @@ export default function Dashboard() {
                 })}
               </p>
             </div>
+            <button onClick={() => setAdding(true)}>+ Add screening</button>
           </div>
           <ErrorMessage error={error?.message} />
           {data === null ? (
@@ -97,6 +100,7 @@ export default function Dashboard() {
         </main>
         <Footer />
       </div>
+      {adding && <AddScreeningModal onClose={() => setAdding(false)} onAdded={load} />}
     </div>
   )
 }
