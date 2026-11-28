@@ -4,6 +4,7 @@ import ClientLayout from './components/ClientLayout.jsx'
 import Dashboard from './pages/admin/Dashboard.jsx'
 import Login from './pages/Login.jsx'
 import PaymentMethods from './pages/PaymentMethods.jsx'
+import Purchases from './pages/Purchases.jsx'
 import Screenings from './pages/Screenings.jsx'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
             }
           >
             <Route path="/screenings" element={<Screenings />} />
+            <Route path="/purchases" element={<Purchases />} />
             <Route path="/payment-methods" element={<PaymentMethods />} />
           </Route>
           <Route
