@@ -25,3 +25,19 @@ def movie_report(conn):
             """
         )
         return cursor.fetchall()
+
+
+def daily_sales(conn):
+    with conn.cursor(dictionary=True) as cursor:
+        cursor.execute(
+            """
+            SELECT
+                DATE(purchased_at) AS day,
+                SUM(num_tickets) AS tickets_sold,
+                SUM(total_amount) AS revenue
+            FROM purchase
+            GROUP BY DATE(purchased_at)
+            ORDER BY day
+            """
+        )
+        return cursor.fetchall()

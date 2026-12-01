@@ -47,6 +47,29 @@ def test_three_movies_from_the_database_are_recommended(embedded_db, scalar):
 
 
 @pytest.mark.parametrize(
+    ("similarity", "score"),
+    [
+        (0.2, 0),
+        (recommendation.UNRELATED_SIMILARITY, 0),
+        (0.525, 50),
+        (0.62, 88),
+        (recommendation.STRONG_MATCH_SIMILARITY, 100),
+        (1.0, 100),
+    ],
+)
+def test_similarity_is_scaled_to_a_score_out_of_100(similarity, score):
+    assert recommendation.similarity_score(similarity) == score
+
+
+def test_a_title_scores_higher_than_an_unrelated_description(embedded_db):
+    by_title = recommendation.recommend(embedded_db, "arrival")[0]
+    unrelated = recommendation.recommend(embedded_db, "how to fix a bicycle tire")[0]
+    assert by_title["title"] == "Arrival"
+    assert by_title["score"] > 80
+    assert unrelated["score"] < 20
+
+
+@pytest.mark.parametrize(
     ("description", "title"),
     [
         ("an astronaut who must save the sun", "Project Hail Mary"),

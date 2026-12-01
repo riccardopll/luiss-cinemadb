@@ -1,6 +1,7 @@
+from datetime import date
 from decimal import Decimal
 
-from analytics import movie_report
+from analytics import daily_sales, movie_report
 from booking import buy_tickets
 
 GIULIA = 2
@@ -37,3 +38,21 @@ def test_revenue_counts_all_tickets_while_occupancy_uses_started_screenings(db):
         hail_mary_after["average_occupancy_percent"]
         == hail_mary_before["average_occupancy_percent"]
     )
+
+
+def test_daily_sales_add_up_to_the_movie_report_and_include_new_purchases(db):
+    sales_before = daily_sales(db)
+    assert [row["day"] for row in sales_before] == sorted(row["day"] for row in sales_before)
+    assert sum(row["revenue"] for row in sales_before) == sum(
+        row["revenue"] for row in movie_report(db)
+    )
+    assert sum(row["tickets_sold"] for row in sales_before) == sum(
+        row["tickets_sold"] for row in movie_report(db)
+    )
+
+    buy_tickets(db, GIULIA, UPCOMING_CINEMA_PARADISO, GIULIA_CREDIT_CARD, 2)
+
+    today = daily_sales(db)[-1]
+    assert today["day"] == date.today()
+    revenue_before_today = sum(row["revenue"] for row in sales_before if row["day"] == date.today())
+    assert today["revenue"] == revenue_before_today + Decimal("24.00")
