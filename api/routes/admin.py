@@ -51,3 +51,8 @@ def remaining_capacity(conn: Connection):
 @router.get("/analytics")
 def movie_report(conn: Connection):
     return analytics.movie_report(conn)
+
+
+@router.get("/sales")
+def daily_sales(conn: Connection):
+    return analytics.daily_sales(conn)

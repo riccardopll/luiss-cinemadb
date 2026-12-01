@@ -5,6 +5,9 @@ import numpy as np
 
 MODEL_NAME = "BAAI/bge-m3"
 RECOMMENDATION_COUNT = 3
+UNRELATED_SIMILARITY = 0.40
+STRONG_MATCH_SIMILARITY = 0.65
+HIGHEST_SCORE = 100
 
 
 @cache
@@ -75,6 +78,13 @@ def embed_movies(conn):
     return len(rows)
 
 
+def similarity_score(similarity):
+    match_strength = (similarity - UNRELATED_SIMILARITY) / (
+        STRONG_MATCH_SIMILARITY - UNRELATED_SIMILARITY
+    )
+    return round(HIGHEST_SCORE * min(max(match_strength, 0), 1))
+
+
 def recommend(conn, description):
     description = description.strip()
     if not description:
@@ -99,6 +109,7 @@ def recommend(conn, description):
             "id": movies[index]["id"],
             "title": movies[index]["title"],
             "similarity": float(cosine_similarities[index]),
+            "score": similarity_score(float(cosine_similarities[index])),
         }
         for index in best
     ]

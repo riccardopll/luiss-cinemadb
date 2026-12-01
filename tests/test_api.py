@@ -164,7 +164,7 @@ def test_admin_cannot_add_a_screening_in_the_past(admin_api):
     assert "future" in response.json()["detail"]
 
 
-@pytest.mark.parametrize("path", ["capacity", "analytics", "movies", "theaters"])
+@pytest.mark.parametrize("path", ["capacity", "analytics", "sales", "movies", "theaters"])
 def test_admin_reports_are_returned(admin_api, path):
     response = admin_api.get(f"/api/admin/{path}")
     assert response.status_code == 200
