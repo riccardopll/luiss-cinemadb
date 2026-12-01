@@ -155,9 +155,9 @@ bun run dev
 
 The development server at `http://localhost:5173` proxies `/api` to `http://127.0.0.1:8000`.
 
-A recorded walkthrough of both roles (click to play):
+A recorded walkthrough of both roles (click for the full-quality video):
 
-[![Demo of the web frontend](docs/demo/asql-roma-cinema-demo.jpg)](docs/demo/asql-roma-cinema-demo.mp4)
+[![Demo of the web frontend](docs/demo/asql-roma-cinema-demo.gif)](docs/demo/asql-roma-cinema-demo.mp4)
 
 ## 6. Repository Layout & Contributions
 
