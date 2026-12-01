@@ -40,6 +40,23 @@ def test_revenue_counts_all_tickets_while_occupancy_uses_started_screenings(db):
     )
 
 
+def test_a_movie_without_screenings_is_listed_with_zeros(db):
+    with db.cursor() as cursor:
+        cursor.execute(
+            """
+            INSERT INTO movie
+                (title, release_date, running_time_minutes, original_language_id, description)
+            VALUES ('Unscheduled Movie', '2020-01-01', 100, 1, 'A movie with no screenings.')
+            """
+        )
+
+    unscheduled = report_by_title(db)["Unscheduled Movie"]
+    assert unscheduled["screenings"] == 0
+    assert unscheduled["tickets_sold"] == 0
+    assert unscheduled["revenue"] == Decimal("0.00")
+    assert unscheduled["average_occupancy_percent"] is None
+
+
 def test_daily_sales_add_up_to_the_movie_report_and_include_new_purchases(db):
     sales_before = daily_sales(db)
     assert [row["day"] for row in sales_before] == sorted(row["day"] for row in sales_before)

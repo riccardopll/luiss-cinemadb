@@ -4,17 +4,17 @@ def movie_report(conn):
             """
             SELECT
                 m.title,
-                COUNT(*) AS screenings,
-                SUM(s.tickets_sold) AS tickets_sold,
+                COUNT(s.id) AS screenings,
+                COALESCE(SUM(s.tickets_sold), 0) AS tickets_sold,
                 ROUND(
                     100
                     * AVG(CASE WHEN s.starts_at < NOW() THEN s.tickets_sold / t.max_occupancy END),
                     1
                 ) AS average_occupancy_percent,
                 SUM(COALESCE(r.revenue, 0)) AS revenue
-            FROM screening s
-            JOIN movie m ON m.id = s.movie_id
-            JOIN theater t ON t.id = s.theater_id
+            FROM movie m
+            LEFT JOIN screening s ON s.movie_id = m.id
+            LEFT JOIN theater t ON t.id = s.theater_id
             LEFT JOIN (
                 SELECT screening_id, SUM(total_amount) AS revenue
                 FROM purchase

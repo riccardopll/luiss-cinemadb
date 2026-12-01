@@ -2,7 +2,7 @@
 
 **Group:** ASql Roma
 
-This project implements a relational database and Python application for a single cinema. The system manages a movie catalog, theaters, screening schedules, registered clients and administrators, payment methods, dynamic ticket pricing, concurrent ticket purchasing, revenue and occupancy analytics, and multilingual embedding-based movie recommendations. Built on MySQL 9 and parameterized SQL via `mysql-connector-python`, all domain logic lives in `src/` and is exposed through a command-line application and a FastAPI backend (`api/`) wrapping the same core modules. The repository (see [repository layout](#repository-layout)) also includes an offline retrieval benchmark (`pipeline/`) and an automated test suite (`tests/`).
+This project implements a relational database and Python application for a single cinema. The system manages a movie catalog, theaters, screening schedules, registered clients and administrators, payment methods, dynamic ticket pricing, concurrent ticket purchasing, revenue and occupancy analytics, and multilingual embedding-based movie recommendations. Built on MySQL 9 and parameterized SQL via `mysql-connector-python`, all domain logic lives in `src/` and is exposed through a command-line application and a FastAPI backend (`api/`) wrapping the same core modules, with a React web frontend (`web/`) on top of the API. The repository (see [repository layout](#repository-layout)) also includes an offline retrieval benchmark (`pipeline/`), an automated test suite (`tests/`), and a recorded demo (`docs/demo/`).
 
 ## 1. Database Design & Assumptions
 
@@ -10,7 +10,7 @@ This project implements a relational database and Python application for a singl
 
 The ER diagram in `ER_diagram.pdf` (source: `docs/er/ER_diagram.drawio`) translates into 12 tables in `schema.sql`, encoding key business and referential rules directly in the schema.
 
-User accounts are split into `user` and `client`. Every user has a single `role` (`'client'` or `'admin'`), a unique email address, a bcrypt password hash (see [list of assumptions](#design-assumptions)), and a composite uniqueness constraint `UNIQUE (id, role)`. The `client` table fixes `role ENUM('client') DEFAULT 'client'` and references `user (id, role)`, so the database itself prevents an administrator from having a client profile, payment methods, or purchases. Each `payment_method` belongs to one client and enforces card-number uniqueness. The `purchase` table references `screening` and `payment_method` without a `client_id` column, because the client is always uniquely determined by the payment method used. Positive ticket counts, positive theater occupancy, and non-negative totals are enforced with `CHECK` constraints.
+User accounts are split into `user` and `client`. The `Administrator` subtype in the ER diagram has no attributes or relationships of its own, so it has no table: an administrator is a `user` row with `role = 'admin'`. Every user has a single `role` (`'client'` or `'admin'`), a unique email address, a bcrypt password hash (see [list of assumptions](#design-assumptions)), and a composite uniqueness constraint `UNIQUE (id, role)`. The `client` table fixes `role ENUM('client') DEFAULT 'client'` and references `user (id, role)`, so the database itself prevents an administrator from having a client profile, payment methods, or purchases. Each `payment_method` belongs to one client and enforces card-number uniqueness. The `purchase` table references `screening` and `payment_method` without a `client_id` column, because the client is always uniquely determined by the payment method used. Positive ticket counts, positive theater occupancy, and non-negative totals are enforced with `CHECK` constraints.
 
 Movie metadata lives in `movie`, while languages and genres are normalized into `language`, `genre`, `movie_language`, and `movie_genre`. Each `screening` enforces that the chosen language is available for that movie through the composite foreign key `(movie_id, language_id) REFERENCES movie_language (movie_id, language_id)`, prevents identical start times in the same theater with `UNIQUE (theater_id, starts_at)`, and indexes `starts_at` for schedule and analytics queries. Movie embeddings are kept in a separate 1-to-1 table, `movie_embedding(movie_id, embedding VECTOR(1024))`, so ordinary catalog, schedule, and booking queries never read high-dimensional vectors.
 
@@ -46,7 +46,7 @@ Everything else is synthetic: 3 theaters covering the surcharge combinations (st
 | 2 | Retrieve a client's purchase history, newest first, with masked card digits | `src/booking.py` (`purchase_history`) |
 | 3 | Find screenings in a theater that overlap a candidate screening or are less than 10 minutes apart from it | `src/scheduling.py` (`add_screening`) |
 | 4 | List remaining capacity and occupancy percentage for upcoming screenings | `src/scheduling.py` (`remaining_capacity`) |
-| 5 | Administrator analytic: screenings, tickets sold, average occupancy across started screenings, and total revenue by movie | `src/analytics.py` (`movie_report`) |
+| 5 | Administrator analytic: screenings, tickets sold, average occupancy across started screenings, and total revenue for every movie, with zeros for a movie that has no screenings | `src/analytics.py` (`movie_report`) |
 
 ## 3. Application Architecture & Booking Transaction
 
@@ -79,15 +79,17 @@ Two tests specifically target transaction atomicity and concurrency. In `tests/t
 
 Recommendations are implemented in `src/recommendation.py` and exposed under "Get movie recommendations" in the client menu (and `POST /api/recommendations` in the API). Each movie's textual representation is built from its title, release year, alphabetical comma-separated genres, and description using the template `{title} ({year}). {genres}. {description}`.
 
-Texts are embedded with `BAAI/bge-m3` through `sentence-transformers` into L2-normalized 1024-dimensional vectors and stored in `movie_embedding` as MySQL `VECTOR(1024)`. To choose the model, [pipeline/README.md](pipeline/README.md) compares seven methods (TF-IDF, BM25, and five multilingual embedding models) across 108 paired English and Italian queries on a public TMDB/IMDb corpus. `BAAI/bge-m3` achieved the highest mean nDCG@10 averaged equally over both languages at 0.595 (0.643 in English and 0.546 in Italian, with Precision@3 of 0.633 and 0.565; full results in [pipeline/results/summary.csv](pipeline/results/summary.csv)).
+Texts are embedded with `BAAI/bge-m3` through `sentence-transformers` into L2-normalized 1024-dimensional vectors and stored in `movie_embedding` as MySQL `VECTOR(1024)`. To choose the model, [pipeline/README.md](pipeline/README.md) compares seven methods (TF-IDF, BM25, and five multilingual embedding models) across 108 paired English and Italian queries on a public TMDB corpus. `BAAI/bge-m3` achieved the highest mean nDCG@10 averaged equally over both languages at 0.595 (0.643 in English and 0.546 in Italian, with Precision@3 of 0.633 and 0.565; full results in [pipeline/results/summary.csv](pipeline/results/summary.csv)).
 
-At request time, the client's interest description is embedded with `BAAI/bge-m3` and compared against the stored movie vectors by cosine similarity, computed in Python with NumPy as a dot product of normalized vectors. Because the model is multilingual, English and Italian interest descriptions match English movie texts directly without translation. Movies are sorted in descending order of similarity, returning the top three movies present in the database, or all embedded movies if fewer than three exist.
+At request time, the client's interest description is embedded with `BAAI/bge-m3` and compared against the stored movie vectors by cosine similarity, computed in Python with NumPy as a dot product of normalized vectors. Because the model is multilingual, English and Italian interest descriptions match English movie texts directly without translation. Movies are sorted in descending order of similarity, returning the top three movies present in the database, or all embedded movies if fewer than three exist. Each result also carries a `score` from 0 to 100, a linear rescale of the cosine similarity from 0.40 (unrelated) to 0.65 (strong match), which the web frontend displays.
 
 ![Retrieval scores across the seven evaluated methods](pipeline/results/figures/scores.png)
 
+In each pair of bars the left one is English and the right one is Italian. nDCG@10 is in colour (blue for English, orange for Italian) because it is the score that picks the model.
+
 ## 5. Setup & Execution
 
-Running the project requires [Docker](https://www.docker.com/) (used to run MySQL 9.7, which provides the `VECTOR` type) and Python 3.12 with [uv](https://docs.astral.sh/uv/).
+Running the project requires [Docker](https://www.docker.com/) (used to run MySQL 9.7, which provides the `VECTOR` type) and Python 3.12 with [uv](https://docs.astral.sh/uv/). The web frontend additionally requires [Bun](https://bun.sh/).
 
 ### Creating the Database
 
@@ -95,10 +97,10 @@ Copy the example environment file and start the MySQL container:
 
 ```sh
 cp .env.example .env
-docker compose up -d
+docker compose up -d --wait
 ```
 
-`docker-compose.yml` starts `mysql:9.7` and mounts `schema.sql` and `data.sql` into `/docker-entrypoint-initdb.d/`, executing both in order on the first start of an empty volume. To recreate and re-seed the database from scratch, run `docker compose down -v` followed by `docker compose up -d`.
+`docker-compose.yml` starts `mysql:9.7` and mounts `schema.sql` and `data.sql` into `/docker-entrypoint-initdb.d/`, executing both in order on the first start of an empty volume. `--wait` returns once MySQL accepts connections with the data loaded. To recreate and re-seed the database from scratch, run `docker compose down -v` followed by `docker compose up -d --wait`.
 
 ### Populating the Database
 
@@ -109,7 +111,7 @@ uv sync
 uv run cinema embed
 ```
 
-The first run downloads `BAAI/bge-m3` from Hugging Face (about 2.3 GB). Because embeddings are generated outside `data.sql`, rerun `uv run cinema embed` after re-seeding or modifying movies. Re-seeding with `docker compose down -v`, `docker compose up -d`, and `uv run cinema embed` also refreshes the relative screening dates.
+The first run downloads `BAAI/bge-m3` from Hugging Face (about 2.3 GB). Because embeddings are generated outside `data.sql`, rerun `uv run cinema embed` after re-seeding or modifying movies. Re-seeding with `docker compose down -v`, `docker compose up -d --wait`, and `uv run cinema embed` also refreshes the relative screening dates.
 
 ### Running the Command-Line Application
 
@@ -139,6 +141,22 @@ uv run pytest
 uv run uvicorn api.main:app --reload
 ```
 
+### Web Frontend
+
+`web/` is a React and TypeScript single-page application over the API. Clients search screenings, get recommendations, buy tickets, and manage their purchases and payment methods. Administrators get a dashboard with revenue and occupancy charts, the upcoming schedule, and the add-screening form. The revenue charts read `GET /api/admin/sales` (`daily_sales` in `src/analytics.py`), which returns tickets sold and revenue per day. With the API running:
+
+```sh
+cd web
+bun install
+bun run dev
+```
+
+The development server at `http://localhost:5173` proxies `/api` to `http://127.0.0.1:8000`.
+
+A recorded walkthrough of both roles (click to play):
+
+[![Demo of the web frontend](docs/demo/asql-roma-cinema-demo.jpg)](docs/demo/asql-roma-cinema-demo.mp4)
+
 ## 6. Repository Layout & Contributions
 
 ### Repository Layout
@@ -152,7 +170,9 @@ uv run uvicorn api.main:app --reload
 | `src/` | Core business logic and command-line application |
 | `api/` | FastAPI backend wrapping `src/` |
 | `pipeline/` | Offline embedding model selection benchmark and figures |
+| `web/` | React web frontend over the API |
 | `tests/` | Automated `pytest` suite |
+| `docs/demo/` | Recorded demo of the web frontend |
 
 ### Group Contributions
 
@@ -161,7 +181,7 @@ uv run uvicorn api.main:app --reload
 | Riccardo Palleschi | `schema.sql`, `data.sql`, `queries.sql`, Python application |
 | Mattia Galentino | `schema.sql`, `data.sql`, `queries.sql`, Python application |
 | Claudio De Acutis | `queries.sql`, embedding model selection pipeline, movie recommendations |
-| Luka Burmazevic | FastAPI backend |
+| Luka Burmazevic | FastAPI backend, web frontend |
 | Silvia Monteleone | ER diagram |
 | Lapo Chiaselotti | ER diagram |
 

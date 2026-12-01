@@ -53,7 +53,7 @@ The recommended model is the embedding model with the highest nDCG@10, averaged 
 
 ## How to run
 
-From the repository root:
+`data/movies.csv` (about 350 MB) is stored with Git LFS, so run `git lfs pull` after cloning. From the repository root:
 
 ```
 uv run python pipeline/01_prepare_dataset.py

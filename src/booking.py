@@ -88,7 +88,7 @@ def purchase_history(conn, client_id):
             JOIN movie m ON m.id = s.movie_id
             JOIN language l ON l.id = s.language_id
             WHERE pm.client_id = %s
-            ORDER BY p.purchased_at DESC
+            ORDER BY p.purchased_at DESC, p.id DESC
             """,
             (client_id,),
         )

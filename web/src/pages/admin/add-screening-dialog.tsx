@@ -55,8 +55,16 @@ export function AddScreeningDialog({ onClose }: { onClose: () => void }) {
     mutationFn: api.addScreening,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['admin'] }),
   })
+  const addedMovie = movies.data?.find(
+    (candidate) => candidate.id === addScreening.variables?.movie_id,
+  )
   const loadError = movies.error ?? theaters.error ?? languages.error
   const [incomplete, setIncomplete] = useState(false)
+
+  function chooseMovie(chosenMovieId: string) {
+    setMovieId(chosenMovieId)
+    setLanguage('')
+  }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -87,7 +95,7 @@ export function AddScreeningDialog({ onClose }: { onClose: () => void }) {
         </DialogHeader>
         <form className="grid gap-5" onSubmit={handleSubmit}>
           <Field label="Movie" htmlFor={MOVIE_FIELD}>
-            <Select value={movieId} onValueChange={setMovieId}>
+            <Select value={movieId} onValueChange={chooseMovie}>
               <SelectTrigger id={MOVIE_FIELD} className="w-full">
                 <SelectValue placeholder="Choose a movie" />
               </SelectTrigger>
@@ -169,7 +177,7 @@ export function AddScreeningDialog({ onClose }: { onClose: () => void }) {
           />
           {addScreening.isSuccess && (
             <SuccessAlert>
-              Screening #{addScreening.data.id} added: {movie?.title},{' '}
+              Screening #{addScreening.data.id} added: {addedMovie?.title},{' '}
               {formatDateTime(addScreening.variables.starts_at)}.
             </SuccessAlert>
           )}

@@ -129,7 +129,14 @@ def remaining_capacity(conn):
 
 def add_screening(conn, movie_id, theater_id, language, starts_at):
     with conn.cursor(dictionary=True) as cursor:
-        cursor.execute("SELECT running_time_minutes FROM movie WHERE id = %s", (movie_id,))
+        cursor.execute(
+            """
+            SELECT running_time_minutes, %s <= NOW() AS starts_in_the_past
+            FROM movie
+            WHERE id = %s
+            """,
+            (starts_at, movie_id),
+        )
         movie = cursor.fetchone()
         if movie is None:
             raise ValueError(f"Movie {movie_id} does not exist.")
@@ -152,7 +159,7 @@ def add_screening(conn, movie_id, theater_id, language, starts_at):
             raise ValueError(f"The movie is not available in {language}.")
         language_id = row["id"]
 
-        if starts_at <= datetime.now():
+        if movie["starts_in_the_past"]:
             raise ValueError("The screening must start in the future.")
 
         ends_at = starts_at + timedelta(minutes=movie["running_time_minutes"])
